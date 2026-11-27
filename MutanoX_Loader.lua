@@ -3,29 +3,29 @@
 --  Zero-Loadstring-Loader + Split Key Binding + HMAC-SHA256 + CFF + Anti-Hook
 -- =====================================================================
 return (function()
-	local _0xb5a15f, _0xf858e8, _0x7f9991, _0x6ccea6 = loadstring, string.char, string.byte, table.concat
-	local _0x47481b, _0xf3630d, _0x720274 = string.gmatch, tonumber, bit32
-	local _0x247bab, _0xc1e5b5 = request, http_request
-	local _0x6c9e33, _0x7083bd, _0xea50e4 = debug, islclosure, iscclosure
+	local _0x075aaa, _0xcf6d39, _0xa2bb49, _0x445951 = loadstring, string.char, string.byte, table.concat
+	local _0x0baf9d, _0x1b1888, _0xcf836a = string.gmatch, tonumber, bit32
+	local _0x889be8, _0xe56e40 = request, http_request
+	local _0x0ca353, _0x72528d, _0x85320e = debug, islclosure, iscclosure
 
-	local function _0xb104ea(fn)
+	local function _0xc0e3cc(fn)
 		if type(fn) ~= 'function' then return true end
-		if type(_0x7083bd) == 'function' then
-			local ok, r = pcall(_0x7083bd, fn)
+		if type(_0x72528d) == 'function' then
+			local ok, r = pcall(_0x72528d, fn)
 			if ok and r == true then return false end
 		end
-		if type(_0xea50e4) == 'function' then
-			local ok, r = pcall(_0xea50e4, fn)
+		if type(_0x85320e) == 'function' then
+			local ok, r = pcall(_0x85320e, fn)
 			if ok and r == false then return false end
 		end
-		if type(_0x6c9e33) == 'table' and type(_0x6c9e33.getinfo) == 'function' then
-			local ok, info = pcall(_0x6c9e33.getinfo, fn)
+		if type(_0x0ca353) == 'table' and type(_0x0ca353.getinfo) == 'function' then
+			local ok, info = pcall(_0x0ca353.getinfo, fn)
 			if ok and type(info) == 'table' and info.what == 'Lua' then return false end
 		end
 		return true
 	end
 
-	local _bx = _0x720274 and _0x720274.bxor or function(x, y)
+	local _bx = _0xcf836a and _0xcf836a.bxor or function(x, y)
 		local r, p = 0, 1
 		while x > 0 or y > 0 do
 			local rx, ry = x % 2, y % 2
@@ -34,43 +34,43 @@ return (function()
 		end
 		return r
 	end
-	local _ba = _0x720274.band
-	local _bn = _0x720274.bnot
-	local _rr = _0x720274.rrotate
-	local _rs = _0x720274.rshift
+	local _ba = _0xcf836a.band
+	local _bn = _0xcf836a.bnot
+	local _rr = _0xcf836a.rrotate
+	local _rs = _0xcf836a.rshift
 
-	local _0xc2a844 = {224,44,216,58,201,130,96,190,211,230,103,76,171,152,238,131,124,21,186,199,2,235,66,117,170,101,137,188,126,82,40,234,26,13,255,151,17,99,9,98,3,67,144,189,226,159,218,29,241,173,56,164,207,181,220,225,31,114,249,54,119,121,209,177,5,89,253,215,154,155,204,242,36,45,223,183,153,116,149,202,135,210,147,240,200,206,167,102,93,245,78,59,115,106,251,158,191,62,246,90,85,175,104,176,214,27,160,32,178,179,71,25,0,79,232,57,233,97,10,6,100,222,138,38,23,122,28,239,7,217,12,129,53,250,68,94,73,63,81,148,161,182,237,91,24,74,109,34,150,88,120,208,166,8,169,194,46,77,157,145,30,65,75,72,221,42,37,87,195,20,33,248,172,112,139,4,95,11,187,219,236,134,146,35,64,227,15,125,60,165,174,156,162,163,80,140,203,185,118,92,254,136,196,205,83,192,132,19,39,50,105,244,86,49,113,127,70,84,243,41,48,22,47,128,143,168,52,197,193,184,18,111,14,198,180,16,61,247,142,141,228,55,133,213,229,231,110,51,1,212,69,123,43,252,107,108}
-	local _0x60becb = {}
-	for _i = 1, 256 do _0x60becb[_0xc2a844[_i] + 1] = _i - 1 end
+	local _0xbdd234 = {19,118,37,128,147,76,65,176,151,54,89,194,199,226,197,17,1,51,106,61,119,155,156,15,30,243,214,74,85,182,187,254,23,223,145,71,215,42,237,210,127,251,60,6,35,86,218,227,246,29,58,31,21,185,50,77,220,55,110,141,150,20,190,117,212,191,88,135,93,175,163,133,83,80,96,152,249,101,208,32,245,177,172,67,248,107,62,134,144,206,16,174,100,13,92,230,209,143,5,196,170,12,104,9,90,131,115,121,40,43,241,122,49,113,22,162,219,204,73,38,198,232,125,95,252,140,186,173,229,225,64,255,91,201,111,69,216,75,222,68,36,236,192,70,72,108,47,120,195,53,139,11,46,165,161,26,231,166,109,239,146,158,123,87,129,78,200,203,24,228,98,2,180,205,207,178,234,153,130,217,169,52,171,238,137,126,10,250,3,18,138,0,27,181,221,81,233,84,193,188,57,168,154,132,79,164,148,14,183,160,44,4,48,82,142,116,63,240,157,34,112,94,179,99,102,253,7,149,59,56,66,8,114,103,211,189,41,159,33,136,39,167,224,235,202,124,45,213,244,105,247,97,242,28,184,25}
+	local _0x765b6f = {}
+	for _i = 1, 256 do _0x765b6f[_0xbdd234[_i] + 1] = _i - 1 end
 
-	local _0xabccb5, _0xb24264, _0xacb423, _0xceed52, _0x12fbd2 = 5025, 30785, 186, 137, 1677681659
-	local _0xaa1585 = [[
-a828b4754e8adbc060543d289c255478aac299e0aaeb7cfc7e5cfb1c54f8e40ea64303ce7ac1d3b7248fc7735d8b4793
-b411e1ff7acf335d898d79d1503698ad7123b221947caad940046a93450a2baf2cd366173a18bc0f9be421abfe1ec702
-539ff96fd9c8bae2c1ce715bb5b9d22ca4580c5725e8ae17ed7f7d92a502d4b46c131236be6ad783809ac6c3e11ba72c
-4d7f5c106f468918d10836cdcb4de14ab1b0939ad154e42e1216f17e3e24ea23ca3bb124e70511b436692cbf5b4d63fd
-eb0f3e4246a46af5bfb85805144243cb8f71c1aa01dfa99a80f7bdb67a8a161287e1614ddc8e5d7f73525071fdd1ce7c
-fedf389ece2900b5bdde891cd64bf962e2aadbe866f4e73450e3fcc93145a2ed3174ddcb11bac9d6992c63fd4470a6e0
-0d2021d5c54c08b2cfa2dd859177f361dd58f21bfa399cf20b4753506cc504a0d0ae6e1456122692c739fa63abfb6f9a
-bca7c5be0b5e97d2ebc91d5961b35655909dd8f348a3bb78913e8590d1f6deef79b597f9dd1c4ec1e89aea73f9e54f47
-c46b25a7d63c8d1c4b5ebfa3f329c2067250e9f461a711ae3c560fecb7cce6b5487f05edeb668eb120465d2505faaf2b
-7834e8e57e808c49635f2a2cf95d891e36830e2b69f4e21dc44c2449c0452d2aac0ba3381b9df6dac98c117367931e4b
-ba0d5e971aace167350a32277a50a91dd1432007962e6b6db56beb0b1e5ddf79741999be5f37823ce80b09bba8c3ba00
-4a9964e4a0b3733f373278
+	local _0xdb5810, _0xa8aa8c, _0x2db6a3, _0x813b27, _0xdbc34d = 32751, 34739, 207, 121, 1677681659
+	local _0x394f32 = [[
+e9eab3d89d5db9af6366336886d8bc17cd78df6d354bdcaec8fa0dda8b4b1dbccf98157bf0dd77e50a979e7b3c20ddaf
+653d4e1ad22f8eb7ab40e031a93ab54e4e9efc9a7bb69476f058ebf72e704d2b4e446818f78307900b4374236accc40d
+1e9a42978318b5042e3d485c4e5b700ab07ef90321e87fc41ec36d0a923281911b086e469040277fc785224c4d4c39e0
+bdff30d692c491458e9e4bebaa9dc2344a3ef782513ea13c29196759b6f4925cffcb6344294cd680e9a7f9100bfdfedc
+6ed0bc8abac472690cc962cc4ae5ebd50b5838cf95388a4114cd36e1b291f10c5a31d57af160fbf1dd30dde40618c996
+ceb75c109206b685f93e18971d9a0d319471aa1fdc738a3aac295f4436d93872233dbd8fb4d41f11b52a37bd9093fb52
+e4bd6258724d9060ff7d6c0719ee886cb083433170fd595932a2bf7593abdc7b5d03f6472d8cea70e3893ab073e78c45
+1d86be7a2fafd729f1d66105183b2ae748e9410891ee4c9880b2677ffb1bdeb5f260ca66dc5c4bc208d05704d4cd012f
+5a4ff25e9a7af2e1974503a10aa9b9ee7991e743723494d5e52e71aa56a912fcd77406ca5b1ebd6cfc197edff4a0777c
+40d618c4a94438b3e7423ccfeaa66976b79138967788727ed78f525d9d5c30588a2ba1159cfe291232c9a997761b0124
+c508f4c2407d4ced87d4da993ce20e7d3148d5eabc942336c2822c0f31b393016507f700d68d64dbc831c5bb9f75c7eb
+eac4226ce9999f77897287
 ]]
 
-	local _0xbe3daa = {
-		{169,222,142,148,249,235,66,22,1,100,45,9,82,20,119,56},
-		{250,183,149,156,219,186,164,85,66,26,126,49,21,84,13,57},
-		{150,243,189,67,95,89,50,118,89,72,67,112,50,203,221,187},
-		{96,39,210,141,204,161,231,145,155,220,189,163,5,95,74,121}
+	local _0x7fd647 = {
+		{105,158,206,212,185,171,130,214,193,164,237,73,18,84,55,120},
+		{60,121,223,198,165,252,238,159,132,228,164,251,91,18,119,99},
+		{0,65,47,53,49,203,128,232,175,218,209,198,172,185,79,21},
+		{132,219,206,169,224,197,131,141,191,240,81,71,25,123,110,21}
 	}
-	local _0xa77063 = {51,168,93,102}
-	local _0x1f74c8 = {}
-	local _0xb5b557 = 0
-	local _0xb9ae16 = ''
-	local _0x8c984d, _0xa1f8e0, _0x9a0107, _0xc94d7d, _0xf7625a, _0x113674 = '', '', nil, nil, nil, nil
-	local _0x9c9263 = 85
+	local _0xbb6b05 = {243,110,203,130}
+	local _0x68f46b = {}
+	local _0x68672f = 0
+	local _0x5143de = ''
+	local _0xf7d0af, _0xf6746f, _0x4863b8, _0x56cd2c, _0xa862ab, _0x67acc6 = '', '', nil, nil, nil, nil
+	local _0xed6828 = 59
 
 	local _KC = {
 		0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -83,11 +83,11 @@ ba0d5e971aace167350a32277a50a91dd1432007962e6b6db56beb0b1e5ddf79741999be5f37823c
 		0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
 	}
 
-	local function _0x2cf71e(msg)
+	local function _0x74c7d4(msg)
 		local bl = #msg * 8
-		msg = msg .. _0xf858e8(0x80)
+		msg = msg .. _0xcf6d39(0x80)
 		while (#msg % 64) ~= 56 do msg = msg .. '\0' end
-		msg = msg .. '\0\0\0\0' .. _0xf858e8(
+		msg = msg .. '\0\0\0\0' .. _0xcf6d39(
 			math.floor(bl / 16777216) % 256,
 			math.floor(bl / 65536) % 256,
 			math.floor(bl / 256) % 256,
@@ -98,7 +98,7 @@ ba0d5e971aace167350a32277a50a91dd1432007962e6b6db56beb0b1e5ddf79741999be5f37823c
 		for i = 1, #msg, 64 do
 			for j = 1, 16 do
 				local o = i + (j - 1) * 4
-				local c1, c2, c3, c4 = _0x7f9991(msg, o, o + 3)
+				local c1, c2, c3, c4 = _0xa2bb49(msg, o, o + 3)
 				w[j] = ((c1 * 16777216) + (c2 * 65536) + (c3 * 256) + c4) % 4294967296
 			end
 			for j = 17, 64 do
@@ -126,63 +126,63 @@ ba0d5e971aace167350a32277a50a91dd1432007962e6b6db56beb0b1e5ddf79741999be5f37823c
 		local out = {}
 		for i = 1, 8 do
 			local x = H[i]
-			out[i] = _0xf858e8(math.floor(x / 16777216) % 256, math.floor(x / 65536) % 256, math.floor(x / 256) % 256, x % 256)
+			out[i] = _0xcf6d39(math.floor(x / 16777216) % 256, math.floor(x / 65536) % 256, math.floor(x / 256) % 256, x % 256)
 		end
-		return _0x6ccea6(out)
+		return _0x445951(out)
 	end
 
-	local function _0x659f6b(k, m)
-		if #k > 64 then k = _0x2cf71e(k) end
+	local function _0xb2d6cc(k, m)
+		if #k > 64 then k = _0x74c7d4(k) end
 		if #k < 64 then k = k .. string.rep('\0', 64 - #k) end
 		local ip, op = {}, {}
 		for i = 1, 64 do
-			local b = _0x7f9991(k, i)
-			ip[i] = _0xf858e8(_bx(b, 0x36))
-			op[i] = _0xf858e8(_bx(b, 0x5c))
+			local b = _0xa2bb49(k, i)
+			ip[i] = _0xcf6d39(_bx(b, 0x36))
+			op[i] = _0xcf6d39(_bx(b, 0x5c))
 		end
-		local rw = _0x2cf71e(_0x6ccea6(op) .. _0x2cf71e(_0x6ccea6(ip) .. m))
+		local rw = _0x74c7d4(_0x445951(op) .. _0x74c7d4(_0x445951(ip) .. m))
 		local hx = {}
-		for i = 1, #rw do hx[i] = string.format('%02x', _0x7f9991(rw, i)) end
-		return _0x6ccea6(hx)
+		for i = 1, #rw do hx[i] = string.format('%02x', _0xa2bb49(rw, i)) end
+		return _0x445951(hx)
 	end
 
-	local function _0x057ea8(t, x)
+	local function _0x613234(t, x)
 		pcall(function()
-			game:GetService(_0x1f74c8[15]):SetCore(_0x1f74c8[16], { Title = t, Text = x, Duration = 5 })
+			game:GetService(_0x68f46b[15]):SetCore(_0x68f46b[16], { Title = t, Text = x, Duration = 5 })
 		end)
 	end
 
-	local _0x8109e8 = 70752
-	while _0x8109e8 ~= 0 do
-		if _0x8109e8 == 35779 then
-			_0x9c9263 = (_0x9c9263 * 237) % 256
-			_0x8109e8 = 0
-		elseif _0x8109e8 == 70752 then
+	local _0xeaa82c = 30965
+	while _0xeaa82c ~= 0 do
+		if _0xeaa82c == 23527 then
+			_0xed6828 = (_0xed6828 * 196) % 256
+			_0xeaa82c = 0
+		elseif _0xeaa82c == 30965 then
 			if not game:IsLoaded() then game.Loaded:Wait() end
-			if not (_0xb104ea(_0xb5a15f) and _0xb104ea(_0xf858e8) and _0xb104ea(_0x7f9991) and _0xb104ea(_0x6ccea6) and _0xb104ea(_0x247bab) and _0xb104ea(_0xc1e5b5) and _0xb104ea(pcall) and _0xb104ea(task.spawn)) then
+			if not (_0xc0e3cc(_0x075aaa) and _0xc0e3cc(_0xcf6d39) and _0xc0e3cc(_0xa2bb49) and _0xc0e3cc(_0x445951) and _0xc0e3cc(_0x889be8) and _0xc0e3cc(_0xe56e40) and _0xc0e3cc(pcall) and _0xc0e3cc(task.spawn)) then
 				return
 			end
-			if getmetatable(string) ~= nil or (_0xf858e8(65) ~= ('').char(65)) then
+			if getmetatable(string) ~= nil or (_0xcf6d39(65) ~= ('').char(65)) then
 				return
 			end
-			_0xf7625a = request or http_request or (syn and syn.request) or (fluxus and fluxus.request)
-			if ((_0x9c9263 * _0x9c9263 + _0x9c9263) % 2) == 0 then
-				_0x8109e8 = 16362
+			_0xa862ab = request or http_request or (syn and syn.request) or (fluxus and fluxus.request)
+			if ((_0xed6828 * _0xed6828 + _0xed6828) % 2) == 0 then
+				_0xeaa82c = 81429
 			else
-				_0x8109e8 = 35779
+				_0xeaa82c = 23527
 			end
-		elseif _0x8109e8 == 16362 then
-			local _pv = _bx(_bx(_bx(_0xabccb5 % 256, _0xb24264 % 256), _0xacb423 % 256), _0xceed52 % 256)
-			local _km = (_0xb24264 % 97) + 3
-			local _kb = _0xacb423 % 256
+		elseif _0xeaa82c == 81429 then
+			local _pv = _bx(_bx(_bx(_0xdb5810 % 256, _0xa8aa8c % 256), _0x2db6a3 % 256), _0x813b27 % 256)
+			local _km = (_0xa8aa8c % 97) + 3
+			local _kb = _0x2db6a3 % 256
 			local _h = 2166136261
 			local _raw, _idx = {}, 0
-			for _hx in _0x47481b(_0xaa1585, '%x%x') do
-				local _c = _0xf3630d(_hx, 16)
-				local _m1 = (_0xabccb5 + (_idx * 7) + ((_idx % 31) * _km) + _pv) % 256
-				local _ks = _bx(_bx(_m1, _kb), (_0xceed52 + (_idx % 17)) % 256)
-				local _sb = _bx(_bx(_c, _pv), (_0xceed52 + _idx) % 256)
-				local _p = _bx(_0x60becb[_sb + 1], _ks)
+			for _hx in _0x0baf9d(_0x394f32, '%x%x') do
+				local _c = _0x1b1888(_hx, 16)
+				local _m1 = (_0xdb5810 + (_idx * 7) + ((_idx % 31) * _km) + _pv) % 256
+				local _ks = _bx(_bx(_m1, _kb), (_0x813b27 + (_idx % 17)) % 256)
+				local _sb = _bx(_bx(_c, _pv), (_0x813b27 + _idx) % 256)
+				local _p = _bx(_0x765b6f[_sb + 1], _ks)
 				_pv = _c
 				_idx = _idx + 1
 				_raw[_idx] = _p
@@ -190,121 +190,121 @@ ba0d5e971aace167350a32277a50a91dd1432007962e6b6db56beb0b1e5ddf79741999be5f37823c
 				_h = (_h - _lo) + _bx(_lo, _p)
 				_h = (((_h % 256) * 16777216) + (_h * 403)) % 4294967296
 			end
-			for _i = 1, 256 do _0xc2a844[_i] = nil; _0x60becb[_i] = nil end
-			_0xc2a844, _0x60becb, _0xaa1585 = nil, nil, nil
-			if _h ~= _0x12fbd2 then
+			for _i = 1, 256 do _0xbdd234[_i] = nil; _0x765b6f[_i] = nil end
+			_0xbdd234, _0x765b6f, _0x394f32 = nil, nil, nil
+			if _h ~= _0xdbc34d then
 				for _i = 1, _idx do _raw[_i] = nil end
 				return
 			end
-			_0xb5b557 = _h
+			_0x68672f = _h
 			local _pos, _slot = 1, 1
 			while _pos <= _idx do
 				local _len = (_raw[_pos] * 256) + _raw[_pos + 1]
 				local _buf = {}
 				for _j = 1, _len do
-					_buf[_j] = _0xf858e8(_raw[_pos + 1 + _j])
+					_buf[_j] = _0xcf6d39(_raw[_pos + 1 + _j])
 				end
-				_0x1f74c8[_slot] = _0x6ccea6(_buf)
+				_0x68f46b[_slot] = _0x445951(_buf)
 				_slot = _slot + 1
 				_pos = _pos + 2 + _len
 			end
 			for _i = 1, _idx do _raw[_i] = nil end
-			if type(_0xf7625a) ~= 'function' then
-				_0xb9ae16 = _0x1f74c8[18]
-				_0x8109e8 = 72425
+			if type(_0xa862ab) ~= 'function' then
+				_0x5143de = _0x68f46b[18]
+				_0xeaa82c = 24790
 			else
-				if shared[_0x1f74c8[21]] then
-					pcall(shared[_0x1f74c8[21]])
+				if shared[_0x68f46b[21]] then
+					pcall(shared[_0x68f46b[21]])
 					task.wait(0.15)
 				end
-				shared[_0x1f74c8[22]] = { [_0x1f74c8[23]] = _0x1f74c8[3] }
-				_0x8109e8 = 51337
+				shared[_0x68f46b[22]] = { [_0x68f46b[23]] = _0x68f46b[3] }
+				_0xeaa82c = 62659
 			end
-		elseif _0x8109e8 == 51337 then
+		elseif _0xeaa82c == 62659 then
 			local _ok, _r = pcall(function()
-				return _0xf7625a({
-					Url = _0x1f74c8[2],
-					Method = _0x1f74c8[5],
+				return _0xa862ab({
+					Url = _0x68f46b[2],
+					Method = _0x68f46b[5],
 					Headers = {
-						[_0x1f74c8[6]] = _0x1f74c8[4],
-						[_0x1f74c8[7]] = _0x1f74c8[8],
-						[_0x1f74c8[9]] = _0x1f74c8[10],
-						[_0x1f74c8[11]] = _0x1f74c8[12],
+						[_0x68f46b[6]] = _0x68f46b[4],
+						[_0x68f46b[7]] = _0x68f46b[8],
+						[_0x68f46b[9]] = _0x68f46b[10],
+						[_0x68f46b[11]] = _0x68f46b[12],
 					},
 				})
 			end)
 			if not _ok or type(_r) ~= 'table' or _r.StatusCode ~= 200 or type(_r.Body) ~= 'string' then
-				_0xb9ae16 = _0x1f74c8[19]
-				_0x8109e8 = 72425
+				_0x5143de = _0x68f46b[19]
+				_0xeaa82c = 24790
 			else
-				_0x8c984d = _r.Body:match('^%s*(.-)%s*$')
-				_0x8109e8 = 40459
+				_0xf7d0af = _r.Body:match('^%s*(.-)%s*$')
+				_0xeaa82c = 84813
 			end
-		elseif _0x8109e8 == 40459 then
+		elseif _0xeaa82c == 84813 then
 			local _kp = {}
 			local _ki = 1
 			for _f = 1, 4 do
-				local _hb = math.floor(_0xb5b557 / (2 ^ ((_f - 1) * 8))) % 256
-				local _arr = _0xbe3daa[_f]
-				local _mk = _0xa77063[_f]
+				local _hb = math.floor(_0x68672f / (2 ^ ((_f - 1) * 8))) % 256
+				local _arr = _0x7fd647[_f]
+				local _mk = _0xbb6b05[_f]
 				for _j = 1, #_arr do
-					_kp[_ki] = _0xf858e8(_bx(_bx(_arr[_j], _hb), (_mk + ((_j - 1) * 13)) % 256))
+					_kp[_ki] = _0xcf6d39(_bx(_bx(_arr[_j], _hb), (_mk + ((_j - 1) * 13)) % 256))
 					_arr[_j] = nil
 					_ki = _ki + 1
 				end
-				_0xbe3daa[_f] = nil
+				_0x7fd647[_f] = nil
 			end
-			_0x113674 = _0x6ccea6(_kp)
+			_0x67acc6 = _0x445951(_kp)
 			for _i = 1, #_kp do _kp[_i] = nil end
-			_0xa1f8e0 = _0x659f6b(_0x113674, _0x8c984d .. ':' .. _0x1f74c8[4])
-			_0x113674 = nil
-			_0x8109e8 = 60755
-		elseif _0x8109e8 == 60755 then
+			_0xf6746f = _0xb2d6cc(_0x67acc6, _0xf7d0af)
+			_0x67acc6 = nil
+			_0xeaa82c = 47364
+		elseif _0xeaa82c == 47364 then
 			local _ok, _r = pcall(function()
-				return _0xf7625a({
-					Url = _0x1f74c8[1],
-					Method = _0x1f74c8[5],
+				return _0xa862ab({
+					Url = _0x68f46b[1],
+					Method = _0x68f46b[5],
 					Headers = {
-						[_0x1f74c8[13]] = _0x8c984d,
-						[_0x1f74c8[14]] = _0xa1f8e0,
-						[_0x1f74c8[6]] = _0x1f74c8[4],
-						[_0x1f74c8[7]] = _0x1f74c8[8],
-						[_0x1f74c8[9]] = _0x1f74c8[10],
-						[_0x1f74c8[11]] = _0x1f74c8[12],
+						[_0x68f46b[13]] = _0xf7d0af,
+						[_0x68f46b[14]] = _0xf6746f,
+						[_0x68f46b[6]] = _0x68f46b[4],
+						[_0x68f46b[7]] = _0x68f46b[8],
+						[_0x68f46b[9]] = _0x68f46b[10],
+						[_0x68f46b[11]] = _0x68f46b[12],
 					},
 				})
 			end)
-			_0x8c984d, _0xa1f8e0 = nil, nil
+			_0xf7d0af, _0xf6746f = nil, nil
 			if not _ok or type(_r) ~= 'table' or _r.StatusCode ~= 200 or type(_r.Body) ~= 'string' or #_r.Body < 1000 then
-				_0xb9ae16 = _0x1f74c8[20]
-				_0x8109e8 = 72425
+				_0x5143de = _0x68f46b[20]
+				_0xeaa82c = 24790
 			else
-				_0xc94d7d = _r.Body
+				_0x56cd2c = _r.Body
 				_r = nil
-				_0x8109e8 = 89927
+				_0xeaa82c = 74274
 			end
-		elseif _0x8109e8 == 89927 then
-			if not _0xb104ea(_0xb5a15f) then
-				_0xc94d7d = nil
+		elseif _0xeaa82c == 74274 then
+			if not _0xc0e3cc(_0x075aaa) then
+				_0x56cd2c = nil
 				return
 			end
-			local _fn = _0xb5a15f(_0xc94d7d)
-			_0xc94d7d = nil
-			for _i = 1, #_0x1f74c8 do _0x1f74c8[_i] = nil end
-			_0x1f74c8, _0xbe3daa, _0xa77063 = nil, nil, nil
+			local _fn = _0x075aaa(_0x56cd2c)
+			_0x56cd2c = nil
+			for _i = 1, #_0x68f46b do _0x68f46b[_i] = nil end
+			_0x68f46b, _0x7fd647, _0xbb6b05 = nil, nil, nil
 			pcall(collectgarbage, 'step', 250)
 			if type(_fn) == 'function' then
 				task.spawn(_fn)
 			end
-			_0x8109e8 = 0
-		elseif _0x8109e8 == 72425 then
-			_0x057ea8(_0x1f74c8[17], _0xb9ae16)
-			for _i = 1, #_0x1f74c8 do _0x1f74c8[_i] = nil end
-			_0x1f74c8, _0xbe3daa, _0xa77063 = nil, nil, nil
+			_0xeaa82c = 0
+		elseif _0xeaa82c == 24790 then
+			_0x613234(_0x68f46b[17], _0x5143de)
+			for _i = 1, #_0x68f46b do _0x68f46b[_i] = nil end
+			_0x68f46b, _0x7fd647, _0xbb6b05 = nil, nil, nil
 			pcall(collectgarbage, 'step', 250)
-			_0x8109e8 = 0
+			_0xeaa82c = 0
 		else
-			_0x8109e8 = 0
+			_0xeaa82c = 0
 		end
 	end
 end)()
